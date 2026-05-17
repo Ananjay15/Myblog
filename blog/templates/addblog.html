@@ -1,0 +1,42 @@
+{% extends "base.html" %} {% block page_title %}
+<div class="art-container">
+  <div class="article-hero">
+    <h2>Add Your Blog Here</h2>
+  </div>
+</div>
+{% endblock page_title %} {% block page_content %}
+
+<div class="art-container">
+  <section class="comments-section">
+    <!-- <h3 class="section-heading">Leave a Comment</h3> -->
+    <div class="comment-form">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+          {{ form.title.label_tag }} {{ form.title }} {{ form.title.errors }}
+        </div>
+
+        <div class="form-group">
+          {{ form.body.label_tag }} {{ form.body }} {{ form.body.errors }}
+        </div>
+
+        <div class="form-group">
+          <label>Image Upload :</label>
+          {{ form.image_file }} {{ form.image_file.errors }}
+        </div>
+
+        <div class="form-group">
+          {{ form.category.label_tag }}
+           {{ form.category }}
+          {{form.category.errors }}
+        </div>
+
+        <button type="submit" class="btn btn-submit">Create Post</button>
+        <a href="{% url 'blog_index' %}" class="btn btn-secondary">Cancel</a>
+      </form>
+    </div>
+  </section>
+</div>
+
+{% endblock page_content %}

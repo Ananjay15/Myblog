@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blogify</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="{% url 'blog_index' %}" class="site-brand">Blogify</a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="{% url 'blog_index' %}">Home</a></li>
+            <li><a href="{% url 'blog_post' %}">Add Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block page_title %}{% endblock page_title %}
+    {% block page_content %}{% endblock page_content %}
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-brand">Blogify</span>
+    <span class="footer-copy">&copy; {% now "Y" %} · All rights reserved</span>
+  </footer>
+
+</body>
+</html>

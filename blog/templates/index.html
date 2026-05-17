@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block page_title %}
+<div class="container">
+  <div class="page-hero">
+    <p class="eyebrow">The Journal</p>
+    <h2>{% block hero_heading %}Blog Posts{% endblock hero_heading %}</h2>
+  </div>
+</div>
+{% endblock page_title %}
+
+{% block page_content %}
+<div class="container">
+  <section class="posts-section">
+    <div class="posts-grid">
+      {% block posts %}
+      {% for post in posts %}
+        <article class="card">
+          <div class="card-img-wrap">
+            {% if post.image_file %}
+                <img src="{{ post.image_file.url }}" 
+                alt="{{ post.title }}"
+                loading="lazy">
+            {% elif post.image_url %}
+                <img src="{{ post.image_url }}" 
+                alt="{{ post.title }}"
+                loading="lazy">
+            {% else %}
+                <img 
+                    src="https://placehold.co/600x400?text=No+Image" 
+                    alt="No image available"
+                >
+            {% endif %}
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>{{ post.created_on.date }}</span>
+              {% if post.categories.all %}
+                <span>·</span>
+                <div class="byline-cats">
+                  {% for category in post.categories.all %}
+                    <a href="{% url 'blog_category' category.name %}" class="card-cat-link">{{ category.name }}</a>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+            <h3 class="card-title">
+              <a href="{% url 'blog_article' post.pk %}">{{ post.title }}</a>
+            </h3>
+            <p class="card-excerpt">{{ post.body|slice:":200" }}…</p>
+            <div class="card-footer">
+              <a href="{% url 'blog_article' post.pk %}" class="btn-read">Read Full Article</a>
+              <button class="btn-tag">Blog</button>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+      {% endblock posts %}
+    </div>
+  </section>
+</div>
+{% endblock page_content %}

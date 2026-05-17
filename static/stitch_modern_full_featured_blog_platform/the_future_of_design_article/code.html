@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "secondary-fixed-dim": "#c8c6c5",
+                  "tertiary": "#772f00",
+                  "on-secondary-container": "#636262",
+                  "surface-container-high": "#e8e8e8",
+                  "surface-container-lowest": "#ffffff",
+                  "secondary": "#5f5e5e",
+                  "on-tertiary": "#ffffff",
+                  "surface-dim": "#dadada",
+                  "tertiary-fixed": "#ffdbcb",
+                  "surface-variant": "#e2e2e2",
+                  "surface-container": "#eeeeee",
+                  "background": "#f9f9f9",
+                  "surface-container-low": "#f3f3f3",
+                  "outline": "#727783",
+                  "on-primary": "#ffffff",
+                  "tertiary-fixed-dim": "#ffb692",
+                  "on-error-container": "#93000a",
+                  "secondary-container": "#e2dfde",
+                  "surface-tint": "#065db7",
+                  "on-secondary-fixed": "#1c1b1b",
+                  "surface-bright": "#f9f9f9",
+                  "primary-fixed": "#d6e3ff",
+                  "on-tertiary-fixed-variant": "#793100",
+                  "primary-fixed-dim": "#aac7ff",
+                  "on-secondary": "#ffffff",
+                  "error-container": "#ffdad6",
+                  "on-tertiary-fixed": "#341100",
+                  "inverse-on-surface": "#f1f1f1",
+                  "outline-variant": "#c2c6d4",
+                  "inverse-surface": "#2f3131",
+                  "inverse-primary": "#aac7ff",
+                  "primary-container": "#005bb5",
+                  "on-error": "#ffffff",
+                  "on-primary-container": "#c2d6ff",
+                  "tertiary-container": "#9c4101",
+                  "surface": "#f9f9f9",
+                  "on-surface-variant": "#424752",
+                  "surface-container-highest": "#e2e2e2",
+                  "on-surface": "#1a1c1c",
+                  "primary": "#00448a",
+                  "on-tertiary-container": "#ffcbb2",
+                  "error": "#ba1a1a",
+                  "on-primary-fixed": "#001b3e",
+                  "on-secondary-fixed-variant": "#474746",
+                  "on-background": "#1a1c1c",
+                  "on-primary-fixed-variant": "#00458d",
+                  "secondary-fixed": "#e5e2e1"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "spacing": {
+                  "gutter": "24px",
+                  "article-max": "720px",
+                  "margin-mobile": "16px",
+                  "stack-md": "32px",
+                  "unit": "8px",
+                  "stack-sm": "16px",
+                  "container-max": "1200px",
+                  "stack-lg": "64px"
+          },
+          "fontFamily": {
+                  "h1": ["Newsreader"],
+                  "h2": ["Newsreader"],
+                  "body-lg": ["Inter"],
+                  "caption": ["Inter"],
+                  "label-caps": ["Inter"],
+                  "h3": ["Newsreader"],
+                  "body-md": ["Inter"]
+          },
+          "fontSize": {
+                  "h1": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                  "h2": ["36px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                  "body-lg": ["20px", {"lineHeight": "1.7", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                  "caption": ["14px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "400"}],
+                  "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                  "h3": ["28px", {"lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "500"}],
+                  "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .article-content blockquote {
+      border-left: 3px solid theme('colors.primary');
+      padding-left: 24px;
+      font-style: italic;
+      margin: 40px 0;
+      font-family: 'Newsreader', serif;
+      font-size: 24px;
+      line-height: 1.5;
+      color: theme('colors.on-surface-variant');
+    }
+    .article-content p { margin-bottom: 24px; }
+  </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant/30 dark:border-outline/20 shadow-sm dark:shadow-none sticky top-0 z-50 h-16">
+<div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-full">
+<div class="flex items-center gap-stack-sm">
+<span class="font-h3 text-h3 font-bold text-primary dark:text-primary-fixed tracking-tight">Lumina Press</span>
+</div>
+<div class="hidden md:flex items-center gap-stack-md h-full">
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Latest</a>
+<a class="font-label-caps text-label-caps text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1" href="#">Categories</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Newsletter</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">About</a>
+</div>
+<div class="flex items-center gap-stack-sm">
+<button class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors px-4 py-2">Sign In</button>
+<button class="bg-primary-container text-on-primary-container font-label-caps text-label-caps px-6 py-2 rounded-lg hover:opacity-80 transition-opacity">Write</button>
+</div>
+</div>
+</nav>
+<main class="w-full">
+<!-- Header Section -->
+<header class="pt-stack-lg pb-stack-md px-gutter max-w-container-max mx-auto text-center">
+<div class="max-w-article-max mx-auto">
+<span class="text-primary font-label-caps text-label-caps tracking-widest block mb-4 uppercase">Design Philosophy</span>
+<h1 class="font-h1 text-h1 mb-8 text-on-surface">The Architecture of Silence: Finding Focus in a Digital Age</h1>
+<div class="flex items-center justify-center gap-4 mb-stack-md">
+<img alt="Author" class="w-12 h-12 rounded-full object-cover" data-alt="A professional close-up portrait of a thoughtful man in his late 30s with short hair and a clean-shaven face. He is wearing a minimalist navy blue turtleneck sweater. The background is a soft-focus studio setting with warm, ambient lighting that complements the light-mode UI. The overall mood is intelligent, calm, and authoritative, matching the Lumina Press brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC29YJzc-dnZ-cmqDTG2kojySw3eik7tMl4EgGSI9gSsTZBFRiSWMBzf0FpH4KCYt0o9JapwH-0dMVAQKGGkXkdSqSk1piL7gXtX5KxekshhZx-T1j7ojgoxGjXaHMMK-93qgGi0JtzeEJksCXmJ8i8BBlUV36s5P5H2cGe8nazCD2X4E-gWCw1pv-ftrsCqyyvJmztelt91qlvjpS7HlEWthBx7bL9YnOTBm9TX5e-qpECC6Dt3DUpsjwXAzC41-TvCc-ocCZ7xw"/>
+<div class="text-left">
+<span class="font-body-md text-on-surface block font-semibold">Julian Vane</span>
+<span class="font-caption text-caption text-on-surface-variant">October 24, 2024 • 8 min read</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Featured Image -->
+<section class="w-full max-w-container-max mx-auto px-gutter mb-stack-lg">
+<div class="w-full aspect-[21/9] rounded-xl overflow-hidden shadow-sm">
+<img alt="Featured" class="w-full h-full object-cover" data-alt="A high-angle photograph of a minimalist, sun-drenched workspace featuring a single sleek lamp, a closed journal, and a ceramic cup on a light oak desk. The scene is bathed in soft, natural morning light coming from a large window off-camera, creating long, gentle shadows. The color palette is composed of warm whites, soft grays, and natural wood tones, evoking a sense of deep focus and quiet elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuUDkml9Q331cKisKkSduhVGOny_l9H4n2oGVRolYnzElEuBGcItClKHY6coD2er13EAfUaCS2lBbVuCIPM2NgCZOhmXhzCesAwKP0Sh1ZSnY_pwyf84nL4GZSaN0WGtCAoa-1ObXgxqZTTqiujRQfzl2DGEWsu8JVtUZfspvfQ8mPxEyvhYObsEu0Gt9o0fmTUWXWfo-7rqMo-CyXZ2lmD0bQuWhEgG5xm5wAksHBlLNIjOhOcl74Q1TycA5hdyFO1c2mSoGzjA"/>
+</div>
+</section>
+<!-- Article Content -->
+<article class="max-w-article-max mx-auto px-gutter pb-stack-lg">
+<div class="article-content font-body-lg text-body-lg text-on-surface-variant">
+<p>In an era where information flows with the intensity of a flash flood, the most radical act an author or designer can perform is to offer silence. This is not the silence of emptiness, but the intentional quiet of structure. We find ourselves constantly battling for attention, yet true intellectual engagement requires the opposite: a surrender to the content at hand.</p>
+<h2 class="font-h2 text-h2 text-on-surface mt-stack-md mb-stack-sm">The Burden of Choice</h2>
+<p>Modern interfaces often confuse capability with quality. Just because we can display a dozen related articles, three newsletter prompts, and a trending sidebar doesn't mean we should. The 'Architecture of Silence' argues that every pixel not serving the primary narrative is a pixel actively detracting from it.</p>
+<blockquote class="my-10">
+          "True design is reached not when there is nothing left to add, but when there is nothing left to take away from the experience of reading."
+        </blockquote>
+<p>When we strip away the decorative noise, the typography begins to breathe. The relationship between the letterforms and the negative space creates a rhythm that guides the eye naturally. This is where the magic of long-form reading happens—when the interface disappears and only the ideas remain.</p>
+<h3 class="font-h3 text-h3 text-on-surface mt-stack-md mb-stack-sm">Curating the Visual Breath</h3>
+<p>As we look forward to the next generation of digital publications, the focus shifts from engagement metrics to comprehension depth. Lumina Press was founded on this very principle: that the discerning reader deserves a space as thoughtful as the prose they consume.</p>
+</div>
+<!-- Post Tags -->
+<div class="mt-stack-lg pt-stack-sm border-t border-outline-variant/30 flex flex-wrap gap-2">
+<span class="bg-surface-container-low px-4 py-1 rounded-full font-label-caps text-label-caps text-on-surface-variant hover:bg-primary-fixed-dim transition-colors cursor-pointer">Minimalism</span>
+<span class="bg-surface-container-low px-4 py-1 rounded-full font-label-caps text-label-caps text-on-surface-variant hover:bg-primary-fixed-dim transition-colors cursor-pointer">Digital Wellness</span>
+<span class="bg-surface-container-low px-4 py-1 rounded-full font-label-caps text-label-caps text-on-surface-variant hover:bg-primary-fixed-dim transition-colors cursor-pointer">Typography</span>
+<span class="bg-surface-container-low px-4 py-1 rounded-full font-label-caps text-label-caps text-on-surface-variant hover:bg-primary-fixed-dim transition-colors cursor-pointer">Architecture</span>
+</div>
+</article>
+<!-- Comments Section -->
+<section class="bg-surface-container-low w-full py-stack-lg">
+<div class="max-w-article-max mx-auto px-gutter">
+<div class="flex items-center justify-between mb-stack-md">
+<h2 class="font-h3 text-h3 text-on-surface">Comments (3)</h2>
+<button class="text-primary font-label-caps text-label-caps flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">sort</span>
+            NEWEST FIRST
+          </button>
+</div>
+<!-- Comment List -->
+<div class="space-y-stack-md mb-stack-lg">
+<!-- Comment 1 -->
+<div class="flex gap-4">
+<img alt="User" class="w-10 h-10 rounded-full object-cover" data-alt="A portrait of a woman with a creative, professional look, wearing glasses and a soft gray linen shirt. Bright, natural lighting in a clean office environment. The mood is inquisitive and engaged." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhOd0Iqx0Xjds2USEyY6F7Bp0LL2HxPQ79NR6KIp4H1vO9zON1B-flT0ojIUzH8MO9zMfvDgwqeQwr1sd6dsq8rRhqTmySjfird--iA1w93hV4OM-amTrz2IzFrbJq8gxyVr8eOq4L1MQWxW1qk21vsub0hMoc0ejkXdSgy5HYnjAAEr1gSYnrgRDNWWBqOpIG1YNXvUyTb5wGMaMIdzt2JSHrihXCIblhk3wkxWfLI9HsqA3b2d0Xc_vAOiHQewTCROuOmqXvzw"/>
+<div class="flex-1">
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-body-md font-semibold text-on-surface">Elena Rossi</span>
+<span class="font-caption text-caption text-on-surface-variant">2 hours ago</span>
+</div>
+<p class="font-body-md text-on-surface-variant">This perspective on digital silence is so refreshing. We often forget that white space is a functional element, not just a stylistic choice. Thank you for this.</p>
+<button class="mt-2 text-primary font-label-caps text-label-caps hover:underline">Reply</button>
+</div>
+</div>
+<!-- Comment 2 -->
+<div class="flex gap-4">
+<img alt="User" class="w-10 h-10 rounded-full object-cover" data-alt="A portrait of a young man with a friendly, intellectual expression. He is in a library or bookstore setting with soft warm lighting. The aesthetic is clean and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUGzRzq53SxeRGyih5Exhy5fU1YO0RQKLAWeDTMVxG2n_lor_J5KEVIYM9JwL3Rp9yL25tq5QIZneLE9Cv378ds69Q16JlFEHwXYdTKGcGXf0xltKbs9Tt6uA4rt9OjIYbQBpiY0mMegA5w41aoaxXNyi6ySpDnWBFCG8u99OC-vfPnBmjFM3LDNWwykBTDq4WUWEPvCdH42wkwU-1DPUuDbyubK6FYKQiHKtJMxKGqtHkGVojQiFUFAwlZMAmFqjdP4PkGoB-iA"/>
+<div class="flex-1">
+<div class="flex items-baseline gap-2 mb-1">
+<span class="font-body-md font-semibold text-on-surface">Marcus Thorne</span>
+<span class="font-caption text-caption text-on-surface-variant">5 hours ago</span>
+</div>
+<p class="font-body-md text-on-surface-variant">How do you balance this minimalism with the need for accessibility? Sometimes high levels of 'silence' can lead to low discoverability of tools.</p>
+<button class="mt-2 text-primary font-label-caps text-label-caps hover:underline">Reply</button>
+</div>
+</div>
+</div>
+<!-- Add Comment Form -->
+<div class="bg-surface p-stack-sm rounded-xl border border-outline-variant/30 shadow-sm">
+<h3 class="font-h3 text-h3 text-on-surface mb-6 text-[20px]">Add to the conversation</h3>
+<form class="space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1">Name</label>
+<input class="w-full bg-surface-container-low border-b border-outline focus:border-primary focus:ring-0 transition-colors px-4 py-3 rounded-t-lg" placeholder="Enter your name" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1">Email</label>
+<input class="w-full bg-surface-container-low border-b border-outline focus:border-primary focus:ring-0 transition-colors px-4 py-3 rounded-t-lg" placeholder="Enter your email" type="email"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1">Message</label>
+<textarea class="w-full bg-surface-container-low border-b border-outline focus:border-primary focus:ring-0 transition-colors px-4 py-3 rounded-t-lg" placeholder="Share your thoughts..." rows="4"></textarea>
+</div>
+<div class="flex justify-end">
+<button class="bg-primary text-on-primary font-label-caps text-label-caps px-8 py-3 rounded-lg hover:bg-primary/90 transition-colors shadow-md" type="submit">Post Comment</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-low full-width py-stack-lg border-t border-outline-variant dark:border-outline/20">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md w-full px-gutter max-w-container-max mx-auto">
+<div class="space-y-4">
+<span class="font-h3 text-h3 font-semibold text-on-surface dark:text-on-surface-variant">Lumina Press</span>
+<p class="font-caption text-caption text-on-surface-variant max-w-sm">© 2024 Lumina Press. Curated for the discerning reader.</p>
+</div>
+<div class="flex flex-wrap md:justify-end gap-x-8 gap-y-4 items-center">
+<a class="font-caption text-caption text-on-surface-variant hover:underline decoration-primary dark:decoration-primary-fixed underline-offset-4 transition-all duration-300" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-on-surface-variant hover:underline decoration-primary dark:decoration-primary-fixed underline-offset-4 transition-all duration-300" href="#">Terms of Service</a>
+<a class="font-caption text-caption text-on-surface-variant hover:underline decoration-primary dark:decoration-primary-fixed underline-offset-4 transition-all duration-300" href="#">Editorial Guidelines</a>
+<a class="font-caption text-caption text-on-surface-variant hover:underline decoration-primary dark:decoration-primary-fixed underline-offset-4 transition-all duration-300" href="#">Contact</a>
+</div>
+</div>
+</footer>
+</body></html>
